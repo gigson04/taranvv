@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tara, NV! — Nueva Vizcaya Directory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="mark">NV</div>
+    <span>Tara, Nueva Vizcaya!</span>
+  </div>
+  <div class="nav-links">
+    <a onclick="document.getElementById('listings-section').scrollIntoView({behavior:'smooth'})">Explore</a>
+    <a onclick="document.getElementById('municipalities-section').scrollIntoView({behavior:'smooth'})">Municipalities</a>
+  </div>
+</nav>
+
+<!-- ============ EXPLORE VIEW ============ -->
+<div id="explore-view">
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow">Cagayan Valley · Philippines</div>
+          <h1>Everything worth<br>finding in <em>Nueva Vizcaya.</em></h1>
+          <p class="hero-sub">Nature spots, homestays, heritage sites, food, and pasalubong — organized by municipality, with the map link and contact number already attached.</p>
+        </div>
+      </div>
+
+      <div class="route-wrap">
+        <svg class="route-svg" viewBox="0 0 1000 110" preserveAspectRatio="none">
+          <path class="route-path" d="M 10 70 C 150 20, 250 100, 400 60 S 650 10, 800 55 S 950 90, 990 40"></path>
+          <circle class="route-pin" cx="10" cy="70" r="5"></circle>
+          <text class="route-label" x="4" y="94">BAYOMBONG</text>
+          <circle class="route-pin" cx="400" cy="60" r="5"></circle>
+          <text class="route-label" x="368" y="42">KAYAPA</text>
+          <circle class="route-pin" cx="800" cy="55" r="5"></circle>
+          <text class="route-label" x="762" y="86">KASIBU</text>
+          <circle class="route-pin" cx="990" cy="40" r="5"></circle>
+          <text class="route-label" x="900" y="24">DUPAX</text>
+        </svg>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Search a place, dish, or homestay...">
+        <button onclick="applyFilters()">Search</button>
+      </div>
+
+      <div class="chip-row" id="category-chips">
+        <button class="chip active" data-cat="all" onclick="setCategory('all',this)">All</button>
+        <button class="chip" data-cat="nature" onclick="setCategory('nature',this)">⛰ Nature</button>
+        <button class="chip" data-cat="heritage" onclick="setCategory('heritage',this)">🏛 Heritage</button>
+        <button class="chip" data-cat="food" onclick="setCategory('food',this)">🍲 Food</button>
+        <button class="chip" data-cat="accommodation" onclick="setCategory('accommodation',this)">🏠 Stay</button>
+        <button class="chip" data-cat="pasalubong" onclick="setCategory('pasalubong',this)">🛍 Pasalubong</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip-section" id="municipalities-section">
+    <div class="strip-wrap">
+      <button class="strip-arrow strip-arrow-left" onclick="scrollMuniStrip(-1)" aria-label="Scroll left">‹</button>
+      <div class="strip" id="muni-strip"></div>
+      <button class="strip-arrow strip-arrow-right" onclick="scrollMuniStrip(1)" aria-label="Scroll right">›</button>
+    </div>
+  </section>
+
+  <section class="section" id="listings-section">
+    <div class="section-head">
+      <h2>Listings</h2>
+      <span class="count-tag" id="result-count">— results</span>
+    </div>
+    <div class="grid" id="listings-grid"></div>
+  </section>
+
+  <footer>
+    <div><strong style="color:rgba(250,247,239,0.85)">Tara, NV!</strong> — a discovery directory, not a booking platform.</div>
+    <div class="mono" style="margin-top:6px;">Proposed sponsor: Nueva Vizcaya Provincial Tourism Office</div>
+  </footer>
+</div>
+
+<!-- ============ DETAIL MODAL ============ -->
+<div class="overlay" id="detail-overlay" onclick="if(event.target===this)closeDetail()">
+  <div class="modal" id="detail-modal"></div>
+</div>
+
+<div class="toast" id="toast"><span class="dot"></span><span id="toast-msg">Saved</span></div>
+
+<script src="shared.js"></script>
+<script src="public.js"></script>
+</body>
+</html>
